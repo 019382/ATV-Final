@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fila de chamadas</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf4f2; color: #15352f; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 920px; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    h1 { font-size: clamp(2.5rem, 7vw, 4rem); letter-spacing: -.06em; margin: 0; }
+    h2 { margin: 0 0 .8rem; font-size: 1.35rem; }
+    header { margin-bottom: 1.6rem; }
+    header p, section p { margin: .4rem 0; }
+    .painel { background: #143c34; color: #fff; padding: 2rem; border-radius: 1.25rem; }
+    .senha { display: block; font-size: clamp(3rem, 10vw, 6rem); line-height: 1.15; letter-spacing: -.04em; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; margin-top: 1rem; }
+    .cartao { background: #fff; border: 1px solid #d4e3dd; border-radius: 1rem; padding: 1.4rem; }
+    .acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    button { border: 0; border-radius: .6rem; padding: .7rem .95rem; background: #146653; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+    button:hover { background: #0e493b; }
+    button:focus-visible { outline: 3px solid #784f0d; outline-offset: 3px; }
+    .prioridade { background: #f8e7b8; color: #563700; }
+    .prioridade:hover { background: #eed48d; }
+    .aviso { margin-top: 1rem; }
+    small { color: #48635b; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Fila de chamadas</h1>
+      <p>Fila de atendimento da farmácia</p>
+    </header>
+    <section class="painel">
+      <h2>Senha em atendimento</h2>
+      <strong class="senha">{{senha_atual}}</strong>
+      <p>{{painel}}</p>
+    </section>
+    <div class="grade">
+      <section class="cartao">
+        <h2>Retirar senha</h2>
+        <div class="acoes">
+          <form action="/comum" method="post"><button>Comum</button></form>
+          <form action="/preferencial" method="post"><button class="prioridade">Preferencial</button></form>
+        </div>
+        <p>{{resultado}}</p>
+      </section>
+      <section class="cartao">
+        <h2>Fila de espera</h2>
+        <p>Comuns <strong>{{comuns}}</strong> · Preferenciais <strong>{{preferenciais}}</strong></p>
+        <p><small>As senhas preferenciais são chamadas primeiro.</small></p>
+        <form action="/chamar" method="post"><button>Chamar próxima</button></form>
+      </section>
+    </div>
+    <section class="cartao aviso">
+      <h2>Aviso no celular <small>(simulação)</small></h2>
+      <p>{{celular}}</p>
+    </section>
+  </main>
+</body>
+</html>
